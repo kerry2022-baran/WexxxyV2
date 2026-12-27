@@ -1,0 +1,26 @@
+workflows:
+  wexxxy-ipa:
+    name: wexxxy unsigned ipa
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: 16.4
+    scripts:
+      - name: build unsigned app
+        script: |
+          set -o pipefail
+          xcodebuild -project Wexxxy.xcodeproj -scheme Wexxxy -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath "$CM_BUILD_DIR/build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee "$CM_BUILD_DIR/xcodebuild.log"
+      - name: package ipa
+        script: |
+          cd "$CM_BUILD_DIR"
+          rm -rf Payload Wexxxy.ipa
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Wexxxy.app Payload/
+          zip -qry Wexxxy.ipa Payload
+    artifacts:
+      - Wexxxy.ipa
+      - xcodebuild.log
