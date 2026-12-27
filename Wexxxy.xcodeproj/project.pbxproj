@@ -125,7 +125,7 @@
 			<key>lastKnownFileType</key>
 			<string>sourcecode.swift</string>
 			<key>path</key>
-			<string>SettingsViewController.swift</string>
+			<string>Effects.swift</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
@@ -143,7 +143,7 @@
 			<key>lastKnownFileType</key>
 			<string>sourcecode.swift</string>
 			<key>path</key>
-			<string>SpeechInput.swift</string>
+			<string>RootViewController.swift</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
@@ -161,7 +161,7 @@
 			<key>lastKnownFileType</key>
 			<string>sourcecode.swift</string>
 			<key>path</key>
-			<string>Store.swift</string>
+			<string>SpeechInput.swift</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
@@ -179,7 +179,7 @@
 			<key>lastKnownFileType</key>
 			<string>sourcecode.swift</string>
 			<key>path</key>
-			<string>Theme.swift</string>
+			<string>Store.swift</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
@@ -197,7 +197,7 @@
 			<key>lastKnownFileType</key>
 			<string>sourcecode.swift</string>
 			<key>path</key>
-			<string>UIComponents.swift</string>
+			<string>Theme.swift</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
@@ -213,9 +213,9 @@
 			<key>isa</key>
 			<string>PBXFileReference</string>
 			<key>lastKnownFileType</key>
-			<string>folder.assetcatalog</string>
+			<string>sourcecode.swift</string>
 			<key>path</key>
-			<string>Assets.xcassets</string>
+			<string>UIComponents.swift</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
@@ -231,9 +231,9 @@
 			<key>isa</key>
 			<string>PBXFileReference</string>
 			<key>lastKnownFileType</key>
-			<string>file.storyboard</string>
+			<string>folder.assetcatalog</string>
 			<key>path</key>
-			<string>LaunchScreen.storyboard</string>
+			<string>Assets.xcassets</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
@@ -249,13 +249,31 @@
 			<key>isa</key>
 			<string>PBXFileReference</string>
 			<key>lastKnownFileType</key>
+			<string>file.storyboard</string>
+			<key>path</key>
+			<string>LaunchScreen.storyboard</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>AA000000000000000000001C</key>
+		<dict>
+			<key>fileRef</key>
+			<string>AA000000000000000000001B</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>AA000000000000000000001D</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
 			<string>text.plist.xml</string>
 			<key>path</key>
 			<string>Info.plist</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
-		<key>AA000000000000000000001C</key>
+		<key>AA000000000000000000001E</key>
 		<dict>
 			<key>explicitFileType</key>
 			<string>wrapper.application</string>
@@ -268,7 +286,7 @@
 			<key>sourceTree</key>
 			<string>BUILT_PRODUCTS_DIR</string>
 		</dict>
-		<key>AA000000000000000000001D</key>
+		<key>AA000000000000000000001F</key>
 		<dict>
 			<key>children</key>
 			<array>
@@ -286,6 +304,7 @@
 				<string>AA0000000000000000000017</string>
 				<string>AA0000000000000000000019</string>
 				<string>AA000000000000000000001B</string>
+				<string>AA000000000000000000001D</string>
 			</array>
 			<key>isa</key>
 			<string>PBXGroup</string>
@@ -294,11 +313,11 @@
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
-		<key>AA000000000000000000001E</key>
+		<key>AA0000000000000000000020</key>
 		<dict>
 			<key>children</key>
 			<array>
-				<string>AA000000000000000000001C</string>
+				<string>AA000000000000000000001E</string>
 			</array>
 			<key>isa</key>
 			<string>PBXGroup</string>
@@ -307,19 +326,19 @@
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
-		<key>AA000000000000000000001F</key>
+		<key>AA0000000000000000000021</key>
 		<dict>
 			<key>children</key>
 			<array>
-				<string>AA000000000000000000001D</string>
-				<string>AA000000000000000000001E</string>
+				<string>AA000000000000000000001F</string>
+				<string>AA0000000000000000000020</string>
 			</array>
 			<key>isa</key>
 			<string>PBXGroup</string>
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
-		<key>AA0000000000000000000020</key>
+		<key>AA0000000000000000000022</key>
 		<dict>
 			<key>buildActionMask</key>
 			<string>2147483647</string>
@@ -336,13 +355,14 @@
 				<string>AA0000000000000000000012</string>
 				<string>AA0000000000000000000014</string>
 				<string>AA0000000000000000000016</string>
+				<string>AA0000000000000000000018</string>
 			</array>
 			<key>isa</key>
 			<string>PBXSourcesBuildPhase</string>
 			<key>runOnlyForDeploymentPostprocessing</key>
 			<string>0</string>
 		</dict>
-		<key>AA0000000000000000000021</key>
+		<key>AA0000000000000000000023</key>
 		<dict>
 			<key>buildActionMask</key>
 			<string>2147483647</string>
@@ -353,21 +373,21 @@
 			<key>runOnlyForDeploymentPostprocessing</key>
 			<string>0</string>
 		</dict>
-		<key>AA0000000000000000000022</key>
+		<key>AA0000000000000000000024</key>
 		<dict>
 			<key>buildActionMask</key>
 			<string>2147483647</string>
 			<key>files</key>
 			<array>
-				<string>AA0000000000000000000018</string>
 				<string>AA000000000000000000001A</string>
+				<string>AA000000000000000000001C</string>
 			</array>
 			<key>isa</key>
 			<string>PBXResourcesBuildPhase</string>
 			<key>runOnlyForDeploymentPostprocessing</key>
 			<string>0</string>
 		</dict>
-		<key>AA0000000000000000000023</key>
+		<key>AA0000000000000000000025</key>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
@@ -397,7 +417,7 @@
 			<key>name</key>
 			<string>Debug</string>
 		</dict>
-		<key>AA0000000000000000000024</key>
+		<key>AA0000000000000000000026</key>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
@@ -425,12 +445,12 @@
 			<key>name</key>
 			<string>Release</string>
 		</dict>
-		<key>AA0000000000000000000025</key>
+		<key>AA0000000000000000000027</key>
 		<dict>
 			<key>buildConfigurations</key>
 			<array>
-				<string>AA0000000000000000000023</string>
-				<string>AA0000000000000000000024</string>
+				<string>AA0000000000000000000025</string>
+				<string>AA0000000000000000000026</string>
 			</array>
 			<key>defaultConfigurationIsVisible</key>
 			<string>0</string>
@@ -439,7 +459,7 @@
 			<key>isa</key>
 			<string>XCConfigurationList</string>
 		</dict>
-		<key>AA0000000000000000000026</key>
+		<key>AA0000000000000000000028</key>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
@@ -470,7 +490,7 @@
 			<key>name</key>
 			<string>Debug</string>
 		</dict>
-		<key>AA0000000000000000000027</key>
+		<key>AA0000000000000000000029</key>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
@@ -501,12 +521,12 @@
 			<key>name</key>
 			<string>Release</string>
 		</dict>
-		<key>AA0000000000000000000028</key>
+		<key>AA000000000000000000002A</key>
 		<dict>
 			<key>buildConfigurations</key>
 			<array>
-				<string>AA0000000000000000000026</string>
-				<string>AA0000000000000000000027</string>
+				<string>AA0000000000000000000028</string>
+				<string>AA0000000000000000000029</string>
 			</array>
 			<key>defaultConfigurationIsVisible</key>
 			<string>0</string>
@@ -515,15 +535,15 @@
 			<key>isa</key>
 			<string>XCConfigurationList</string>
 		</dict>
-		<key>AA0000000000000000000029</key>
+		<key>AA000000000000000000002B</key>
 		<dict>
 			<key>buildConfigurationList</key>
-			<string>AA0000000000000000000028</string>
+			<string>AA000000000000000000002A</string>
 			<key>buildPhases</key>
 			<array>
-				<string>AA0000000000000000000020</string>
-				<string>AA0000000000000000000021</string>
 				<string>AA0000000000000000000022</string>
+				<string>AA0000000000000000000023</string>
+				<string>AA0000000000000000000024</string>
 			</array>
 			<key>buildRules</key>
 			<array/>
@@ -536,11 +556,11 @@
 			<key>productName</key>
 			<string>Wexxxy</string>
 			<key>productReference</key>
-			<string>AA000000000000000000001C</string>
+			<string>AA000000000000000000001E</string>
 			<key>productType</key>
 			<string>com.apple.product-type.application</string>
 		</dict>
-		<key>AA000000000000000000002A</key>
+		<key>AA000000000000000000002C</key>
 		<dict>
 			<key>attributes</key>
 			<dict>
@@ -548,7 +568,7 @@
 				<string>1600</string>
 			</dict>
 			<key>buildConfigurationList</key>
-			<string>AA0000000000000000000025</string>
+			<string>AA0000000000000000000027</string>
 			<key>compatibilityVersion</key>
 			<string>Xcode 12.0</string>
 			<key>developmentRegion</key>
@@ -563,20 +583,20 @@
 				<string>Base</string>
 			</array>
 			<key>mainGroup</key>
-			<string>AA000000000000000000001F</string>
+			<string>AA0000000000000000000021</string>
 			<key>productRefGroup</key>
-			<string>AA000000000000000000001E</string>
+			<string>AA0000000000000000000020</string>
 			<key>projectDirPath</key>
 			<string></string>
 			<key>projectRoot</key>
 			<string></string>
 			<key>targets</key>
 			<array>
-				<string>AA0000000000000000000029</string>
+				<string>AA000000000000000000002B</string>
 			</array>
 		</dict>
 	</dict>
 	<key>rootObject</key>
-	<string>AA000000000000000000002A</string>
+	<string>AA000000000000000000002C</string>
 </dict>
 </plist>

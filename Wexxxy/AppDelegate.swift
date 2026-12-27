@@ -8,7 +8,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let window = UIWindow(frame: UIScreen.main.bounds)
         window.tintColor = Theme.silver
         Theme.applyAppearance()
-        window.rootViewController = UINavigationController(rootViewController: ChatViewController())
+        window.rootViewController = RootViewController()
         window.makeKeyAndVisible()
         self.window = window
         return true

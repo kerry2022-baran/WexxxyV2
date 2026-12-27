@@ -2,6 +2,8 @@ import UIKit
 
 final class ChatsViewController: BaseViewController, UITableViewDataSource, UITableViewDelegate {
     var onSelect: ((Chat) -> Void)?
+    var onNew: (() -> Void)?
+    var onSettings: (() -> Void)?
     private let searchCard = GlassView(radius: 24)
     private let field = makeField("search chats")
     private let micButton = makeButton(icon: "mic", size: 36)
@@ -11,55 +13,75 @@ final class ChatsViewController: BaseViewController, UITableViewDataSource, UITa
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "chats"
+        let heading = makeLabel("chats", size: 34, weight: .heavy)
+        let newButton = makeButton(icon: "plus")
+        newButton.addTarget(self, action: #selector(newTapped), for: .touchUpInside)
+        let settings = makeButton(title: "ai settings", size: 52)
+        settings.setImage(Theme.icon("general"), for: .normal)
+        settings.titleEdgeInsets = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: -8)
+        settings.addTarget(self, action: #selector(settingsTapped), for: .touchUpInside)
         field.clearButtonMode = .whileEditing
         field.autocapitalizationType = .none
         field.addTarget(self, action: #selector(reload), for: .editingChanged)
         field.addTarget(self, action: #selector(done), for: .editingDidEndOnExit)
         micButton.addTarget(self, action: #selector(mic), for: .touchUpInside)
         table.backgroundColor = .clear
-        table.separatorColor = Theme.fill
-        table.tableFooterView = UIView()
+        table.separatorStyle = .none
         table.keyboardDismissMode = .onDrag
         table.dataSource = self
         table.delegate = self
-        table.rowHeight = 64
+        table.rowHeight = 68
 
-        view.add(searchCard, table)
+        view.add(heading, newButton, searchCard, table, settings)
         searchCard.content.add(micButton, field)
         let safe = view.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
-            searchCard.topAnchor.constraint(equalTo: safe.topAnchor, constant: 8),
+            heading.topAnchor.constraint(equalTo: safe.topAnchor, constant: 12),
+            heading.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            newButton.centerYAnchor.constraint(equalTo: heading.centerYAnchor),
+            newButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -12),
+            searchCard.topAnchor.constraint(equalTo: heading.bottomAnchor, constant: 14),
             searchCard.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 14),
-            searchCard.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14),
+            searchCard.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -10),
             searchCard.heightAnchor.constraint(equalToConstant: 48),
             micButton.leadingAnchor.constraint(equalTo: searchCard.content.leadingAnchor, constant: 6),
             micButton.centerYAnchor.constraint(equalTo: searchCard.content.centerYAnchor),
             field.leadingAnchor.constraint(equalTo: micButton.trailingAnchor, constant: 10),
             field.trailingAnchor.constraint(equalTo: searchCard.content.trailingAnchor, constant: -12),
             field.centerYAnchor.constraint(equalTo: searchCard.content.centerYAnchor),
-            table.topAnchor.constraint(equalTo: searchCard.bottomAnchor, constant: 8),
+            table.topAnchor.constraint(equalTo: searchCard.bottomAnchor, constant: 10),
             table.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             table.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            table.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+            table.bottomAnchor.constraint(equalTo: settings.topAnchor, constant: -8),
+            settings.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
+            settings.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -12),
+            settings.bottomAnchor.constraint(equalTo: safe.bottomAnchor, constant: -12)
         ])
-        reload()
     }
 
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        Theme.bounce(searchCard)
-    }
-
-    override func viewWillDisappear(_ animated: Bool) {
-        super.viewWillDisappear(animated)
-        speech.stop()
-    }
-
-    @objc private func reload() {
+    @objc func reload() {
         results = ChatStore.shared.search(field.text ?? "")
         table.reloadData()
     }
+
+    /// Rows slide in one after another when the menu opens.
+    func reveal() {
+        table.layoutIfNeeded()
+        for (i, cell) in table.visibleCells.enumerated() {
+            cell.transform = CGAffineTransform(translationX: -60, y: 0)
+            cell.alpha = 0
+            Theme.spring(0.7, delay: 0.05 + Double(i) * 0.04) {
+                cell.transform = .identity
+                cell.alpha = 1
+            }
+        }
+    }
+
+    func stopSpeech() { speech.stop() }
+
+    @objc private func newTapped() { onNew?() }
+
+    @objc private func settingsTapped() { onSettings?() }
 
     @objc private func done() { field.resignFirstResponder() }
 
@@ -91,8 +113,8 @@ final class ChatsViewController: BaseViewController, UITableViewDataSource, UITa
     }
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
         onSelect?(results[indexPath.row].chat)
-        navigationController?.popViewController(animated: true)
     }
 
     func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {

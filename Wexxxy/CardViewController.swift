@@ -12,7 +12,7 @@ struct CardAction {
 /// Floating frosted dialog with spring and blur transitions.
 final class CardViewController: UIViewController {
     private let dimmer = UIVisualEffectView(effect: nil)
-    private let card = GlassView(radius: 26)
+    private let card = GlassView(radius: 36)
     private let message: String
     private let iconName: String?
     private let actions: [CardAction]
@@ -58,6 +58,10 @@ final class CardViewController: UIViewController {
         for (i, action) in actions.enumerated() {
             let b = makeButton(title: action.title)
             b.tag = i
+            if i == 0 {
+                b.backgroundColor = .white
+                b.tintColor = .black
+            }
             b.addTarget(self, action: #selector(tapped(_:)), for: .touchUpInside)
             stack.addArrangedSubview(b)
         }

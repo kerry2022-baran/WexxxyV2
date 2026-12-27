@@ -1,9 +1,9 @@
 import UIKit
 
 enum Theme {
-    static let silver = UIColor(white: 0.78, alpha: 1)
+    static let silver = UIColor(white: 0.92, alpha: 1)
     static let grey = UIColor(white: 0.45, alpha: 1)
-    static let dim = UIColor(white: 0.65, alpha: 1)
+    static let dim = UIColor(white: 1, alpha: 0.55)
     static let fill = UIColor(white: 1, alpha: 0.12)
 
     // The system font is SF Pro Text / Display on Apple devices.

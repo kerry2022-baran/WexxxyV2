@@ -81,9 +81,6 @@ enum Settings {
         set { defaults.set(newValue, forKey: "persona") }
     }
 
-    static func toggle(_ key: String) -> Bool { return defaults.bool(forKey: "toggle." + key) }
-    static func setToggle(_ key: String, _ on: Bool) { defaults.set(on, forKey: "toggle." + key) }
-
     // The API key is a secret, so it lives in the Keychain.
     private static let keyQuery: [String: Any] = [
         kSecClass as String: kSecClassGenericPassword,

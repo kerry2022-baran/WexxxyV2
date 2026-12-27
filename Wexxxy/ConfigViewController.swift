@@ -7,6 +7,11 @@ final class ConfigViewController: BaseViewController {
     private let modelField = makeField("model name")
     private let persona = UITextView()
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        navigationController?.setNavigationBarHidden(false, animated: animated)
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "ai configuration"
@@ -36,7 +41,9 @@ final class ConfigViewController: BaseViewController {
             stack.addArrangedSubview(makeLabel(name, size: 13, color: Theme.silver))
             stack.addArrangedSubview(input)
         }
-        let save = makeButton(title: "save")
+        let save = makeButton(title: "save", size: 50)
+        save.backgroundColor = .white
+        save.tintColor = .black
         save.addTarget(self, action: #selector(saveTapped), for: .touchUpInside)
         stack.addArrangedSubview(save)
 

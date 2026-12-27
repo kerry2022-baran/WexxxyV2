@@ -18,27 +18,35 @@ extension UIView {
     }
 }
 
-/// Frosted plastic card: blur, white hairline border, soft shadow.
+/// Liquid glass: deep blur, a faint tint and a light-catching rim.
 final class GlassView: UIView {
-    let blur: UIVisualEffectView
+    let blur = UIVisualEffectView(effect: UIBlurEffect(style: .dark))
     var content: UIView { return blur.contentView }
     private let radius: CGFloat
+    private let rim = CAGradientLayer()
+    private let rimShape = CAShapeLayer()
 
-    init(radius: CGFloat = 22, style: UIBlurEffect.Style = .light) {
+    init(radius: CGFloat = 30) {
         self.radius = radius
-        blur = UIVisualEffectView(effect: UIBlurEffect(style: style))
         super.init(frame: .zero)
         blur.layer.cornerRadius = radius
-        blur.layer.borderWidth = 1
-        blur.layer.borderColor = UIColor(white: 1, alpha: 0.35).cgColor
         blur.clipsToBounds = true
-        blur.contentView.backgroundColor = UIColor(white: 0.15, alpha: 0.35)
+        blur.contentView.backgroundColor = UIColor(white: 1, alpha: 0.07)
         add(blur)
         blur.pin(to: self)
+        rim.colors = [0.65, 0.08, 0.04, 0.35].map { UIColor(white: 1, alpha: CGFloat($0)).cgColor }
+        rim.locations = [0, 0.35, 0.65, 1]
+        rim.startPoint = CGPoint(x: 0, y: 0)
+        rim.endPoint = CGPoint(x: 1, y: 1)
+        rimShape.fillColor = nil
+        rimShape.strokeColor = UIColor.black.cgColor
+        rimShape.lineWidth = 1
+        rim.mask = rimShape
+        layer.addSublayer(rim)
         layer.shadowColor = UIColor.black.cgColor
-        layer.shadowOpacity = 0.35
-        layer.shadowRadius = 14
-        layer.shadowOffset = CGSize(width: 0, height: 8)
+        layer.shadowOpacity = 0.5
+        layer.shadowRadius = 20
+        layer.shadowOffset = CGSize(width: 0, height: 10)
     }
 
     required init?(coder: NSCoder) { fatalError("not supported") }
@@ -46,20 +54,27 @@ final class GlassView: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         layer.shadowPath = UIBezierPath(roundedRect: bounds, cornerRadius: radius).cgPath
+        rim.frame = bounds
+        rimShape.path = UIBezierPath(roundedRect: bounds.insetBy(dx: 0.5, dy: 0.5), cornerRadius: radius).cgPath
     }
 }
 
-/// Grey gradient with soft shapes so the blur has something to frost.
+/// Black canvas with slowly drifting light for the glass to refract.
 final class BackdropView: UIView {
-    override class var layerClass: AnyClass { return CAGradientLayer.self }
-    private let orbs = [UIView(), UIView(), UIView()]
+    private let glows = [CAGradientLayer(), CAGradientLayer(), CAGradientLayer()]
+    private var size = CGSize.zero
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        (layer as? CAGradientLayer)?.colors = [UIColor(white: 0.22, alpha: 1).cgColor, UIColor.black.cgColor]
-        for (i, orb) in orbs.enumerated() {
-            orb.backgroundColor = UIColor(white: [0.6, 0.38, 0.8][i], alpha: [0.45, 0.6, 0.18][i])
-            addSubview(orb)
+        backgroundColor = .black
+        clipsToBounds = true
+        for (i, glow) in glows.enumerated() {
+            let alpha: CGFloat = [0.34, 0.22, 0.16][i]
+            glow.type = .radial
+            glow.colors = [UIColor(white: 1, alpha: alpha).cgColor, UIColor(white: 1, alpha: 0).cgColor]
+            glow.startPoint = CGPoint(x: 0.5, y: 0.5)
+            glow.endPoint = CGPoint(x: 1, y: 1)
+            layer.addSublayer(glow)
         }
     }
 
@@ -67,13 +82,28 @@ final class BackdropView: UIView {
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        let w = bounds.width, h = bounds.height
-        let frames = [CGRect(x: -w * 0.25, y: h * 0.12, width: w * 0.7, height: w * 0.7),
-                      CGRect(x: w * 0.55, y: h * 0.42, width: w * 0.75, height: w * 0.75),
-                      CGRect(x: w * 0.05, y: h * 0.76, width: w * 0.5, height: w * 0.5)]
-        for (orb, frame) in zip(orbs, frames) {
-            orb.frame = frame
-            orb.layer.cornerRadius = frame.width / 2
+        guard size != bounds.size else { return }
+        size = bounds.size
+        let w = size.width, h = size.height
+        let path: [(CGPoint, CGPoint, CGFloat)] = [
+            (CGPoint(x: 0, y: h * 0.1), CGPoint(x: w * 0.8, y: h * 0.3), w * 1.3),
+            (CGPoint(x: w, y: h * 0.65), CGPoint(x: w * 0.3, y: h * 0.5), w * 1.5),
+            (CGPoint(x: w * 0.2, y: h), CGPoint(x: w * 0.9, y: h * 0.9), w)
+        ]
+        for (i, (glow, p)) in zip(glows, path).enumerated() {
+            glow.bounds = CGRect(x: 0, y: 0, width: p.2, height: p.2)
+            glow.position = p.0
+            glow.removeAllAnimations()
+            if UIAccessibility.isReduceMotionEnabled { continue }
+            let drift = CABasicAnimation(keyPath: "position")
+            drift.fromValue = NSValue(cgPoint: p.0)
+            drift.toValue = NSValue(cgPoint: p.1)
+            drift.duration = 9 + Double(i) * 3
+            drift.autoreverses = true
+            drift.repeatCount = .infinity
+            drift.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            drift.isRemovedOnCompletion = false
+            glow.add(drift, forKey: "drift")
         }
     }
 }
@@ -89,7 +119,7 @@ class BaseViewController: UIViewController {
 }
 
 func makeButton(title: String? = nil, icon: String? = nil, size: CGFloat = 44) -> UIButton {
-    let b = UIButton(type: .system)
+    let b = PressButton(type: .system)
     if let title = title {
         b.setTitle(title, for: .normal)
         b.titleLabel?.font = Theme.font(16, .bold)
